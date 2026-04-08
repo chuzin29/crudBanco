@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexoBank — Panel Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="./styles/admin.css">
+</head>
+<body>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="logo-text">NexoBank</span>
+            </div>
+
+            <div class="sidebar-section">Panel</div>
+            <a class="nav-item active">
+                <span class="icon"></span> Dashboard
+            </a>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="cerrarSesion()">
+                    <span></span> Cerrar sesión
+                </button>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="page-header">
+                <div class="page-badge">
+                    <span>●</span> Sistema activo
+                </div>
+                <div class="page-title">Panel de Administración</div>
+                <div class="page-sub">Gestión completa de usuarios y finanzas</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card green">
+                    
+                    <div class="stat-value" id="statTotal">—</div>
+                    <div class="stat-label">Total usuarios</div>
+                </div>
+                <div class="stat-card blue">
+                    
+                    <div class="stat-value" id="statSaldo">—</div>
+                    <div class="stat-label">Saldo total</div>
+                </div>
+                <div class="stat-card purple">
+                    
+                    <div class="stat-value" id="statPromedio">—</div>
+                    <div class="stat-label">Saldo promedio</div>
+                </div>
+                <div class="stat-card red">
+                    
+                    <div class="stat-value" id="statAdmins">—</div>
+                    <div class="stat-label">Administradores</div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-title">Distribución de saldos</div>
+                    <div class="chart-wrap">
+                        <canvas id="chartDonut"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">Top 5 usuarios por saldo</div>
+                    <div class="chart-wrap">
+                        <canvas id="chartBar"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-header">
+                    <div class="table-title">Usuarios registrados</div>
+                    <div style="display:flex; gap:12px; align-items:center;">
+                        <div class="search-box">
+                            <span style="color: var(--muted);">🔍</span>
+                            <input type="text" id="searchInput" placeholder="Buscar usuario..." oninput="filtrarTabla()">
+                        </div>
+                        <button class="btn-add" onclick="abrirCrear()">+ Nuevo usuario</button>
+                    </div>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>Saldo</th>
+                            <th>Rol</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoTabla">
+                        <tr class="loading-row">
+                            <td colspan="5">
+                                <div class="spinner"></div><br>
+                                Cargando usuarios...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div class="overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitulo">Editar usuario</div>
+                <button class="modal-close" onclick="cerrarModal()">✕</button>
+            </div>
+            <div class="field">
+                <label>Nombre completo</label>
+                <input type="text" id="editNombre" placeholder="Juan Pérez">
+            </div>
+            <div class="field">
+                <label>Correo electrónico</label>
+                <input type="email" id="editCorreo" placeholder="juan@correo.com">
+            </div>
+            <div class="field">
+                <label>Contraseña <span style="color:var(--muted);">(dejar vacío para no cambiar)</span></label>
+                <input type="password" id="editPass" placeholder="••••••••">
+            </div>
+            <div class="field">
+                <label>Saldo ($)</label>
+                <input type="number" id="editSaldo" placeholder="0.00" step="0.01" min="0">
+            </div>
+            <div class="field">
+                <label>Rol</label>
+                <select id="editAdmin">
+                    <option value="0">Usuario normal</option>
+                    <option value="1">Administrador</option>
+                </select>
+            </div>
+            <div id="msgModal" class="msg-modal"></div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="cerrarModal()">Cancelar</button>
+                <button class="btn-save" onclick="guardar()">Guardar cambios</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="toast" id="toast"></div>
+
+    <script type="module" src="./js/admin.js"></script>
+
+</body>
+</html>

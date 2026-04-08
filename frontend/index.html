@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexoBank — Tu banco digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/index.css">
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="logo">
+        <div class="logo-mark">
+            <span class="logo-text">NexoBank</span>
+        </div>
+    </div>
+
+    <div id="pantallaLogin">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('login')">Iniciar Sesión</button>
+            <button class="tab-btn" onclick="switchTab('registro')">Crear Cuenta</button>
+        </div>
+
+        <div class="card panel active" id="panelLogin">
+            <div class="card-title">Bienvenido de vuelta</div>
+            <div class="field">
+                <label>Correo electrónico</label>
+                <input type="email" id="loginCorreo" placeholder="tu@correo.com">
+            </div>
+            <div class="field">
+                <label>Contraseña</label>
+                <input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter') login()">
+            </div>
+            <button class="btn btn-primary" onclick="login()">Ingresar →</button>
+            <div id="msgLogin" class="msg"></div>
+        </div>
+
+        <div class="card panel" id="panelRegistro">
+            <div class="card-title">Crear tu cuenta </div>
+            <div class="field">
+                <label>Nombre completo</label>
+                <input type="text" id="regNombre" placeholder="Juan Pérez">
+            </div>
+            <div class="field">
+                <label>Correo electrónico</label>
+                <input type="email" id="regCorreo" placeholder="tu@correo.com">
+            </div>
+            <div class="field">
+                <label>Contraseña</label>
+                <input type="password" id="regPass" placeholder="Mínimo 6 caracteres" onkeydown="if(event.key==='Enter') registrar()">
+            </div>
+            <button class="btn btn-primary" onclick="registrar()">Crear cuenta →</button>
+            <div id="msgRegistro" class="msg"></div>
+        </div>
+    </div>
+
+    <div id="pantallaUsuario">
+        <div class="balance-card">
+            <div class="balance-greeting">Bienvenido,</div>
+            <div class="balance-name" id="userNombre">—</div>
+            <div class="balance-label">Saldo disponible</div>
+            <div class="balance-amount">$<span id="userSaldo">0.00</span></div>
+        </div>
+
+        <div class="ops-card">
+            <div class="ops-title">Operaciones</div>
+            <div class="field">
+                <label>Monto a operar</label>
+                <input type="number" id="monto" placeholder="0.00" min="0.01" step="0.01">
+            </div>
+            <div class="ops-row">
+                <button class="btn btn-deposit" onclick="depositar()">Depositar</button>
+                <button class="btn btn-withdraw" onclick="retirar()">Retirar</button>
+            </div>
+            <div id="msgOperacion" class="msg"></div>
+            <button class="btn btn-danger" onclick="cerrarSesion()" style="margin-top: 20px;">Cerrar sesión</button>
+        </div>
+    </div>
+</div>
+
+    <script src="./js/index.js"></script>
+</body>
+</html>
